@@ -65,7 +65,7 @@ jobs:
           fi
 
       - name: Build Lightweight Phone Release APKs (ARM64 & ARMv7)
-        run: flutter build apk --release --split-per-abi --target-platform android-arm64,android-arm
+        run: flutter build apk --release --no-shrink --split-per-abi --target-platform android-arm64,android-arm
 
       - name: Upload Signed Release APKs
         if: steps.signing.outputs.is_signed == 'true'
