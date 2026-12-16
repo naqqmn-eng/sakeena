@@ -64,26 +64,25 @@ jobs:
             echo "is_signed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build Universal Release APK (signed)
-        if: steps.signing.outputs.is_signed == 'true'
-        run: flutter build apk --release
+      - name: Build Lightweight Phone Release APKs (ARM64 & ARMv7)
+        run: flutter build apk --release --split-per-abi --target-platform android-arm64,android-arm
 
-      - name: Build Test/Debug APK (unsigned fallback)
-        if: steps.signing.outputs.is_signed != 'true'
-        run: flutter build apk --debug
-
-      - name: Upload Signed Release APK Artifact
+      - name: Upload Signed Release APKs
         if: steps.signing.outputs.is_signed == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: sakeena-release-universal-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: sakeena-release-arm-apks
+          path: |
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
           retention-days: 30
 
-      - name: Upload Test/Debug APK Artifact
+      - name: Upload Unsigned Test Release APKs (Phone Only)
         if: steps.signing.outputs.is_signed != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: sakeena-test-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: sakeena-unsigned-test-arm-apks
+          path: |
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
           retention-days: 14
