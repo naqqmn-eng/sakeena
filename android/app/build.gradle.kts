@@ -51,8 +51,6 @@ android {
             } else {
                 signingConfigs.getByName("debug")
             }
-                "proguard-rules.pro"
-            )
         }
     }
 }
